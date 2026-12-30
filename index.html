@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Scan · Version 2.Ohh</title>
+<meta name="description" content="The free Version 2.Ohh System Scan: ten questions, about five minutes, and your Version 1.0 Report with a Model Score out of 100.">
+<meta property="og:title" content="System Scan · Version 2.Ohh">
+<meta property="og:description" content="Ten questions. About five minutes. Your Version 1.0 Report with a Model Score out of 100.">
+<meta property="og:image" content="cover_3d_400.png">
+<meta name="robots" content="index,follow">
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter_600SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--ink:#111317;--paper:#F6F3EC;--orange:#FF5A1F;--line:#d9d3c6;--soft:#ebe6da}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:660px;margin:0 auto;padding:22px 18px 60px}
+h1,h2,h3,.wm{font-family:Montserrat,Arial,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:34px;margin:6px 0 12px}h2{font-size:24px;margin:0 0 10px}h3{font-size:19px;margin:0 0 6px}
+.wm{font-size:20px}.wm b{color:var(--orange)}
+.status{font:600 12px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#555}
+.bar{display:flex;align-items:center;gap:8px;font:600 13px Inter,Arial,sans-serif;margin:8px 0 18px}
+.track{flex:1;display:flex;gap:3px;border:2px solid var(--ink);padding:3px;border-radius:4px}
+.track i{flex:1;height:10px;background:transparent;border-radius:1px}.track i.on{background:var(--orange)}
+p{margin:0 0 12px}.muted{color:#555;font-size:15px}
+.btn{display:inline-block;background:var(--orange);color:var(--ink);border:0;border-radius:8px;padding:14px 22px;font:700 17px Montserrat,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.row .sp{flex:1}
+textarea,input[type=number]{width:100%;font:400 17px Inter,Arial,sans-serif;padding:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 8px;font:400 16px Inter,Arial,sans-serif;color:var(--ink);cursor:pointer}
+.opt.sel{border-color:var(--ink);background:var(--soft);font-weight:600}
+.scale{display:flex;gap:8px}.scale .opt{text-align:center;font-weight:600;font-size:20px;padding:14px 0}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#555;margin-top:2px}
+.help{color:#555;font-size:15px;margin:-4px 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
+.score{background:var(--ink);color:var(--paper);border-radius:12px;padding:20px;margin:0 0 16px}
+.score .big{font:700 56px Montserrat,Arial,sans-serif;line-height:1}.score .big small{font-size:22px;color:#bbb}
+.parts{margin:14px 0 6px;padding:0;list-style:none}.parts li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #2c2f36;font-size:15px}
+.parts b{color:var(--orange);white-space:nowrap}
+.quote{border-left:4px solid var(--orange);padding:4px 0 4px 12px;margin:8px 0 12px;font-style:italic;color:#333}
+.result{font-weight:600}
+.next{font-size:15px;color:#333;background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px}
+.rw{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0}.rw span{font:600 12px Inter;letter-spacing:.12em;color:#666;padding-top:3px}
+ol.check{margin:8px 0 0 0;padding-left:22px}
+.crisis{border:2px solid var(--ink);background:#fff3ec;border-radius:12px;padding:16px;margin:0 0 16px}
+.cta{background:var(--ink);color:var(--paper);border-radius:12px;padding:20px;margin:20px 0}.cta a.btn{margin-top:6px}
+.cover{float:right;width:150px;margin:0 0 10px 14px}
+.paper{display:none}
+footer{margin-top:30px;font-size:13px;color:#666}
+footer a,a{color:var(--ink)}
+.hide{display:none!important}
+@media (max-width:520px){h1{font-size:28px}.cover{width:110px}.score .big{font-size:48px}}
+@media print{
+  body{background:#fff;font-size:12pt}.noprint,.row,.cta,footer .noprint{display:none!important}
+  .card,.score{break-inside:avoid}.score{background:#fff;color:#000;border:2px solid #000}.parts li{border-color:#ccc}
+  body.print-paper #app{display:none}body.print-paper .paper{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="wm noprint">Version <b>2.Ohh</b></div>
+  <div id="app"></div>
+  <div class="paper" id="paper"></div>
+  <footer>
+    <p id="safety"></p>
+    <p>Your answers stay on this device. Nothing you type is sent to us or stored anywhere else.
+    <span class="noprint">· <a href="https://bespoke-optimised-tech-ltd-og0ttd.mailerpage.io" target="_top">Version 2.Ohh home</a> · <a href="https://bespoke-optimised-tech-ltd-og0ttd.mailerpage.io/privacy" target="_top">Privacy</a></span></p>
+    <p>© 2026 Bespoke Optimised Tech Ltd</p>
+  </footer>
+</div>
+<script>window.PACK = {"pack_id": "v2ohh-2027-01", "scan": {"intro": ["It's ten questions. It takes about five minutes.", "Answer quickly and honestly. Don't write what you think you should say. Write what's actually true this morning. Nobody's marking it.", "At the end you'll get your Version 1.0 Report, with a Model Score out of 100 at the top. Don't worry if it's low. It's a starting point, not a verdict."], "questions": [{"id": "objective", "kind": "text", "q": "If you couldn't fail, where would you be a year from now?", "help": "Take the fears out of the room for a minute. Be specific.", "maps_to": "objective"}, {"id": "growing_up", "kind": "text", "q": "What did you learn growing up about what people like you can achieve?", "help": "This is the old data. Write whatever comes first, before you tidy it up.", "maps_to": "legacy_code"}, {"id": "yesterday", "kind": "text", "q": "What did you read, watch or scroll yesterday?", "help": "This is the new data. What you read, what you watched, what you scrolled, who you spoke to.", "maps_to": "data_diet"}, {"id": "scroll_hours", "kind": "choice", "q": "How long did you spend scrolling or on the news yesterday?", "help": "A rough guess is fine.", "options": ["Under 30 minutes", "30 minutes to 1 hour", "1 to 2 hours", "2 to 4 hours", "More than 4 hours"], "maps_to": "data_diet"}, {"id": "inner_voice", "kind": "text", "q": "When something goes wrong, what does your inner voice say? Word for word.", "help": "The real words, however rude.", "maps_to": "default_prompt"}, {"id": "worry", "kind": "text", "q": "What's the worry you keep coming back to?", "help": "The three-in-the-morning story. One line is enough.", "maps_to": "top_hallucination"}, {"id": "worry_odds", "kind": "percent", "q": "How likely is it to happen, out of 100, if a friend asked you?", "help": "Not the number it feels like. The number you'd give a friend.", "min": 0, "max": 100, "maps_to": "top_hallucination"}, {"id": "finish", "kind": "scale", "q": "\"I usually finish what I start.\" How true is that?", "help": "Be honest. Nobody's marking it.", "min": 1, "max": 5, "labels": {"1": "Not true at all", "5": "Completely true"}, "maps_to": "score"}, {"id": "mornings", "kind": "choice", "q": "How does your morning usually start?", "help": "Pick the one closest to most days.", "options": ["Phone first, before my feet hit the floor", "News or messages with my coffee", "Straight into work", "A routine I mostly stick to", "Something good for me first (reading, a walk, quiet)"], "maps_to": "score"}, {"id": "stop_doing", "kind": "text", "q": "What would the upgraded you stop doing tomorrow?", "help": "One thing that's pulling you away from the target.", "maps_to": "stop_doing"}], "report": {"title": "Your Version 1.0 Report", "score_title": "Model Score", "score_note": "Don't worry if it's low. It's a starting point, not a verdict. Retake the scan in 90 days and watch it climb.", "sections": {"objective": {"title": "Your objective function", "intro": "This is the target your model should be pointed at, built from your answer to the first question.", "next": "Make it sharp, specific, with a date and something you can point at when it's done, then put it on your alignment screen."}, "legacy_code": {"title": "Your legacy code", "intro": "This is the inherited limit that's still in the code, taken from what you learned growing up.", "next": "Write down one time it wasn't true and one small test you can run this week, then make that test tomorrow's one action."}, "data_diet": {"title": "Your data diet", "intro": "This is what you're feeding your mind, the new training data that's still going in every day.", "next": "Ask yourself whether you'd choose this as training data if you were building you from scratch, and tell the evening update what went in each day."}, "default_prompt": {"title": "Your default prompt", "intro": "This is what your inner voice says when something goes wrong, with a Version 2.0 rewrite under it.", "next": "Keep the rewrite if it fits, change it until it sounds like you if it doesn't, and load it in tomorrow's boot-up."}, "top_hallucination": {"title": "Your top hallucination", "intro": "This is the worry you keep coming back to, with a first reality check on it.", "next": "Tonight, run the full five-question reality check on it, on paper or in the evening update."}, "stop_doing": {"title": "The one thing to stop", "intro": "This is the one thing the upgraded you would stop doing tomorrow.", "next": "Make tomorrow the first day without it, and tell the evening update how it went."}}, "score_parts": {"target": "Target: how clear your objective is", "data_diet": "Data diet: what goes in each day", "self_talk": "Self-talk: what your default prompt tells you", "worry": "Worry: how hard your top hallucination grips", "follow_through": "Follow-through: finishing and mornings"}, "empty_answer": "You skipped this one, and that's fine. Come back to it when you're ready. It's often the one worth answering."}}, "prompt_rewrites": [{"match": ["here we go again"], "old": "Here we go again.", "new": "This is new data. What's different this time?"}, {"match": ["you always do this", "i always do this"], "old": "You always do this.", "new": "I've done this before, so I know how to get out of it."}, {"match": ["what's the point", "whats the point", "what is the point"], "old": "What's the point.", "new": "What's the smallest next step?"}, {"match": ["knew it wouldn't work", "knew it wouldnt work", "never works"], "old": "I knew it wouldn't work.", "new": "That's one test. What did it tell me?"}, {"match": ["everyone else manages", "everybody else manages", "everyone else can"], "old": "Everyone else manages it.", "new": "I'm on my own version. I compare with last month, not with them."}, {"match": ["too old for this", "too old"], "old": "You're too old for this.", "new": "I've got more data than I had at twenty. Use it."}, {"match": ["of course that happens today", "of course that happens", "typical", "idiot", "can't even"], "old": "Idiot. Typical. Of course that happens today.", "new": "Right, that went wrong. What's the next move?"}, {"match": ["why does this always happen to me", "why does this always happen", "why me"], "old": "Why does this always happen to me?", "new": "What can I do about this in the next hour?"}, {"match": ["what's wrong with me", "whats wrong with me", "what is wrong with me"], "old": "What's wrong with me?", "new": "What would I tell a mate in this situation?"}, {"match": ["why can't i ever finish", "why cant i ever finish", "never finish anything"], "old": "Why can't I ever finish anything?", "new": "What's the smallest bit I could finish today?"}, {"match": ["rubbish with names", "terrible with names", "useless with names"], "old": "I'm rubbish with names.", "new": "I'm getting better with names."}, {"match": ["can't do computers", "cant do computers", "useless with computers"], "old": "I can't do computers.", "new": "I haven't learned that yet."}, {"match": ["not a morning person"], "old": "I'm not a morning person.", "new": "I'm working on my mornings."}, {"match": ["useless at maths", "not a maths person", "rubbish at maths"], "old": "I'm useless at maths.", "new": "That's not right yet. Let's look at it."}, {"match": ["this'll go wrong", "this will go wrong", "it's going to go wrong", "it'll go badly"], "old": "This'll go wrong.", "new": "I don't need it to go perfectly. I need to say the three things."}, {"match": ["too tired", "so tired", "exhausted"], "old": "I'm too tired for any of this.", "new": "Tired isn't a verdict. Do the minimum and go to bed."}, {"match": ["that was luck", "just lucky", "anyone could have done it"], "old": "That was luck. Anyone could have done it.", "new": "I did that. Note it."}, {"match": ["got it all sorted", "better than me", "everyone's doing better"], "old": "Everyone else has got it all sorted.", "new": "I'm on my own version. Last month's me is the only fair comparison."}, {"match": ["don't panic", "dont panic", "panicking"], "old": "Don't panic.", "new": "Breathe, then look at the facts."}, {"match": ["won't budge", "wont budge", "give up", "i give up"], "old": "It won't budge. I give up.", "new": "You don't understand. I always win."}, {"match": ["i'm a failure", "im a failure", "i am a failure", "i failed"], "old": "I failed. I'm a failure.", "new": "That didn't work. Here's what happened. Here's what I'll change."}, {"match": ["they'll find out", "theyll find out", "i'm a fraud", "im a fraud", "just been lucky"], "old": "I'm not really good at this. Sooner or later they'll find out.", "new": "Not feeling confident isn't evidence. What have I actually done well this month?"}, {"match": ["annoyed with me", "angry with me", "they think i'm", "he thinks i'm", "she thinks i'm"], "old": "She's annoyed with me.", "new": "I don't know what she's thinking. I can ask."}, {"match": ["i'm so lazy", "im so lazy", "i'm lazy", "i am lazy"], "old": "I'm so lazy.", "new": "I'm not lazy. I'm running a setting. What's the smallest version I can do now?"}, {"match": ["i'm useless", "im useless", "i am useless"], "old": "I'm useless.", "new": "I got that one wrong. What's the next move?"}, {"match": ["always mess", "mess everything up", "mess it up", "always get it wrong"], "old": "I always mess things up.", "new": "I messed that one up. What's one thing I'll do differently next time?"}, {"match": ["who do you think you are", "who am i to", "people like me don't"], "old": "Who do you think you are?", "new": "I'm someone running a test. Let's see what it tells me."}, {"match": ["too late"], "old": "It's too late for me now.", "new": "I start from where I am. What's one step I can take this week?"}, {"match": ["not good with people", "not a people person", "bad with people"], "old": "I'm not good with people.", "new": "I can have one good conversation today. Who with?"}, {"match": ["think i'm stupid", "think im stupid", "think i am stupid", "laugh at me"], "old": "They'll think I'm stupid.", "new": "I don't know what they'll think. I can say it anyway, or ask."}, {"match": ["not good enough"], "old": "I'm not good enough.", "new": "I'm good enough to run the next test. What is it?"}, {"match": ["can't do this", "cant do this", "cannot do this", "i can't"], "old": "I can't do this.", "new": "I can do the first step. What is it?"}, {"match": [], "old": "Whatever the old voice says when it goes wrong.", "new": "That's one result, not a verdict. What's the next move?"}], "reality_check": ["What exactly is the story? Write it to the end.", "What's the real evidence for it?", "What's the real evidence against it?", "How likely is it, out of 100, if a friend asked you?", "If it did happen, what would I actually do?"], "safety": {"line": "Version 2.Ohh is not therapy and not medical advice.", "crisis": "I'm sorry you're feeling like this, and I'm glad you said it. This app isn't the right help for this, but people are. Talk to someone you trust today, or your GP. In the UK, Samaritans are free, 24/7, on 116 123, or at samaritans.org. If you're in danger right now, call 999.", "crisis_words": ["suicide", "suicidal", "kill myself", "killing myself", "end it all", "end my life", "take my own life", "self-harm", "self harm", "self-harming", "self harming", "hurt myself", "hurting myself", "harm myself", "cut myself", "don't want to be here", "dont want to be here", "don't want to live", "dont want to live", "want to die", "better off dead", "better off without me", "no reason to live", "overdose", "can't go on", "cant go on"]}};</script>
+<script>// Version 2.Ohh System Scan -> Version 1.0 Report, in the browser.
+// Line-for-line port of C:\Bespoke\Book\app\server\book_api\scan.py (30 Dec 2026). Same answers = same report + score.
+// Wording comes from the content pack (window.PACK = {scan, prompt_rewrites, reality_check, safety}); test_parity.py checks it.
+var ScanCore = (function () {
+  var QUESTION_IDS = ["objective", "growing_up", "yesterday", "scroll_hours", "inner_voice",
+    "worry", "worry_odds", "finish", "mornings", "stop_doing"];
+  var TEXT_MAX = 600;
+  var MONTHS = "january february march april may june july august september october november december".split(" ");
+  var MONTH_NAMES = MONTHS.map(function (m) { return m[0].toUpperCase() + m.slice(1); });
+  var TIME_WORDS = MONTHS.concat(["year", "month", "week", "by ", "christmas", "summer", "spring", "autumn", "winter", "birthday"]);
+  var NEG = ["stupid", "idiot", "useless", "can't", "cant", "never", "always", "rubbish", "failure", "pathetic", "hate",
+    "typical", "knew it", "of course", "why me", "loser", "not good enough", "too old", "too late", "worthless",
+    "mess", "screw", "f***", "fuck", "shit", "bloody", "nobody", "everyone else"];
+  var BAD_INPUT = ["news", "scroll", "tiktok", "instagram", "facebook", "twitter", " x ", "reels", "youtube shorts", "doom",
+    "gossip", "reddit", "phone"];
+  var GOOD_INPUT = ["book", "read", "podcast", "walk", "course", "learn", "friend", "family", "gym", "run", "bible", "study"];
+  var WEIGHT_KINDS = [
+    ["the future", ["too late", "won't last", "goes wrong", "never happen", "future", "one day", "too old"]],
+    ["other people", ["people", "they", "nobody", "trust", "let you down", "want something", "others"]],
+    ["the world", ["money", "work hard", "graft", "who you know", "hard to come by", "rich", "posh", "system", "lucky"]],
+    ["you", ["i'm", "i am", "not clever", "not good", "people like us", "people like me", "us ", "our sort", "my place", "thick"]]
+  ];
+  var BE_WORDS = ["a", "an", "the", "in", "on", "at", "out", "fit", "free", "debt", "debt-free", "mortgage-free", "happy",
+    "happier", "healthy", "healthier", "rich", "richer", "wealthy", "calm", "calmer", "confident", "slim",
+    "slimmer", "strong", "stronger", "financially", "self-employed", "my", "our", "somebody", "someone",
+    "able", "known", "free,", "proud", "living", "together", "back", "home", "abroad", "independent"];
+
+  function pyRound(x) { // Python round(): halves go to the even number
+    var f = Math.floor(x), d = x - f;
+    if (d > 0.5) return f + 1;
+    if (d < 0.5) return f;
+    return f % 2 === 0 ? f : f + 1;
+  }
+  function clean(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, TEXT_MAX); }
+  function has(text, words) {
+    var t = " " + text.toLowerCase() + " ", n = 0;
+    for (var i = 0; i < words.length; i++) if (t.indexOf(words[i]) >= 0) n++;
+    return n;
+  }
+  function qmap(pack) { var o = {}; pack.scan.questions.forEach(function (q) { o[q.id] = q; }); return o; }
+
+  function validate(pack, answers) {
+    var qs = qmap(pack), out = {};
+    QUESTION_IDS.forEach(function (id) {
+      var q = qs[id] || {}, v = answers[id], kind = q.kind || "text";
+      if (kind === "choice") {
+        var opts = q.options || [];
+        if (v === "" || v == null) out[id] = "";
+        else if (typeof v === "number" && v >= 0 && v < opts.length) out[id] = opts[v];
+        else if (opts.indexOf(v) >= 0) out[id] = v;
+        else throw new Error(id + ": not one of the options");
+      } else if (kind === "scale" || kind === "percent") {
+        if (v === "" || v == null) { out[id] = null; return; }
+        var n = pyRound(parseFloat(v));
+        if (isNaN(n)) throw new Error(id + ": must be a number");
+        var lo = kind === "scale" ? 1 : 0, hi = kind === "scale" ? 5 : 100;
+        if (n < lo || n > hi) throw new Error(id + ": must be " + lo + " to " + hi);
+        out[id] = n;
+      } else out[id] = clean(v);
+    });
+    return out;
+  }
+
+  function rewritePrompt(pack, old) {
+    var low = old.toLowerCase(), best = null, bestLen = 0, fallback = null;
+    (pack.prompt_rewrites || []).forEach(function (r) {
+      if (!r.match || !r.match.length) { fallback = fallback || r; return; }
+      r.match.forEach(function (m) {
+        if (m && low.indexOf(m.toLowerCase()) >= 0 && m.length > bestLen) { best = r; bestLen = m.length; }
+      });
+    });
+    var r = best || fallback || { old: old, "new": "Right. What's next?" };
+    return { old: old, "new": r["new"], matched: best ? (r.old || "") : "" };
+  }
+
+  function score(pack, a) {
+    var qs = qmap(pack), target, obj = a.objective;
+    if (!obj) target = 4;
+    else if (obj.split(" ").length < 4) target = 8;
+    else target = 12 + (/\d/.test(obj) ? 4 : 0) + (has(obj, TIME_WORDS) ? 4 : 0);
+    var opts = (qs.scroll_hours || {}).options || [];
+    var idx = opts.indexOf(a.scroll_hours); if (idx < 0) idx = 2;
+    var diet = [20, 16, 11, 6, 2][Math.min(idx, 4)];
+    var y = a.yesterday;
+    if (y) diet += Math.min(3, has(y, GOOD_INPUT)) - Math.min(3, has(y, BAD_INPUT));
+    diet = Math.max(0, Math.min(20, diet));
+    var iv = a.inner_voice;
+    var talk = !iv ? 10 : Math.max(2, 20 - 4 * has(iv, NEG));
+    if (iv && rewritePrompt(pack, iv).matched) talk = Math.min(talk, 12);
+    var odds = a.worry_odds;
+    var worry = (!a.worry && odds === null) ? 16 : (odds === null ? 10 : Math.max(2, 20 - pyRound(odds / 5)));
+    var fin = a.finish;
+    var mopts = (qs.mornings || {}).options || [];
+    var midx = mopts.indexOf(a.mornings); if (midx < 0) midx = 1;
+    var follow = Math.min(20, (fin === null ? 10 : [2, 6, 10, 14, 18][fin - 1]) + [0, 0, 1, 2, 2][Math.min(midx, 4)]);
+    var parts = { target: target, data_diet: diet, self_talk: talk, worry: worry, follow_through: follow };
+    return { total: target + diet + talk + worry + follow, parts: parts };
+  }
+
+  function objectiveClause(obj) {
+    var o = obj.trim().replace(/[.!]+$/, "");
+    var m = o.match(/^(i'?d be|i would be|i'?ll be|i will be|i'?m|i am|to be|being)\s+(.*)$/i);
+    if (m) return "I'll be " + m[2];
+    m = o.match(/^(i'?d|i would|i'?ll|i will|i)\s+(.*)$/i);
+    if (m) return "I'll " + m[2];
+    if (!o) return "I'll be " + obj.trim();
+    var first = o.split(" ")[0].toLowerCase().replace(/^,+|,+$/g, "");
+    var lo = o[0].toLowerCase() + o.slice(1);
+    if (/ing$/.test(first) || /ed$/.test(first) || BE_WORDS.indexOf(first) >= 0) return "I'll be " + lo;
+    return "I'll " + lo;
+  }
+
+  function weightKind(text) {
+    var low = " " + text.toLowerCase() + " ", best = "you", n = 0;
+    WEIGHT_KINDS.forEach(function (kw) {
+      var k = 0; kw[1].forEach(function (w) { if (low.indexOf(w) >= 0) k++; });
+      if (k > n) { best = kw[0]; n = k; }
+    });
+    return best;
+  }
+
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+
+  function buildReport(pack, answers, today) {
+    var a = validate(pack, answers), rep = pack.scan.report, sec = rep.sections;
+    var empty = rep.empty_answer || "You left this one blank. That's fine. Come back to it when you're ready.";
+    today = today || new Date();
+    today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var yearOn = (today.getMonth() === 1 && today.getDate() === 29) ? addDays(today, 365)
+      : new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+    var sc = score(pack, a);
+    function s(key, body) {
+      var o = { key: key, title: sec[key].title, intro: sec[key].intro || "", next: sec[key].next || "" };
+      for (var k in body) o[k] = body[k];
+      return o;
+    }
+    var sections = [], obj = a.objective;
+    if (obj) {
+      var sentence = "By " + yearOn.getDate() + " " + MONTH_NAMES[yearOn.getMonth()] + " " + yearOn.getFullYear() + ", " + objectiveClause(obj) + ".";
+      var tips = [];
+      if (!/\d/.test(obj)) tips.push("Make it sharp: add a number you can point at when it's done.");
+      if (obj.split(" ").length < 6) tips.push("Make it specific: what exactly will be different?");
+      sections.push(s("objective", { quote: obj, result: sentence, tips: tips }));
+    } else sections.push(s("objective", { quote: "", result: empty, tips: [] }));
+    var g = a.growing_up;
+    if (g) {
+      var kind = weightKind(g);
+      sections.push(s("legacy_code", { quote: g, kind: kind,
+        result: "This looks like a weight about " + kind + ". It was installed, not chosen. " +
+          "Held at 99%, it stops you collecting the evidence that would change it." }));
+    } else sections.push(s("legacy_code", { quote: "", kind: "", result: empty }));
+    var dd = sc.parts.data_diet;
+    sections.push(s("data_diet", { quote: a.yesterday, scroll: a.scroll_hours, score: dd,
+      result: "Data diet: " + dd + " out of 20. " + (dd <= 8 ? "Most of yesterday's input was chosen for you, not by you."
+        : dd <= 14 ? "A mixed diet. Some of it you chose, a lot of it was chosen for you."
+          : "A decent diet. Keep choosing what goes in first.") }));
+    var iv = a.inner_voice;
+    if (iv) sections.push(s("default_prompt", { quote: iv, result: rewritePrompt(pack, iv)["new"], old: iv }));
+    else sections.push(s("default_prompt", { quote: "", result: empty, old: "" }));
+    var w = a.worry, odds = a.worry_odds, check = pack.reality_check || [];
+    if (w) {
+      var line;
+      if (odds === null) line = "Put a number on it: out of 100, if a friend asked you. Most worries feel like 90% and, written down, come out at about 5%.";
+      else if (odds >= 50) line = "You put it at " + odds + "%. That's the number it feels like. Now go through the five questions and see what it comes out at.";
+      else line = "You put it at " + odds + "%. So, by your own numbers, it probably won't happen. It still costs you sleep. That's the hallucination.";
+      sections.push(s("top_hallucination", { quote: w, odds: odds, result: line, check: check }));
+    } else sections.push(s("top_hallucination", { quote: "", odds: odds, result: empty, check: check }));
+    var st = a.stop_doing;
+    sections.push(s("stop_doing", { quote: st,
+      result: st ? "Make tomorrow's one action stopping this, for one day: \"" + st.replace(/\.+$/, "") + "\". Then do it again the day after." : empty }));
+    return [{
+      title: rep.title || "Your Version 1.0 Report",
+      score: { title: rep.score_title || "Model Score", total: sc.total, parts: sc.parts, labels: rep.score_parts || {}, note: rep.score_note || "" },
+      sections: sections, date: iso(today), rescan_due: iso(addDays(today, 90)), pack_id: pack.pack_id || ""
+    }, a];
+  }
+
+  function crisis(pack, answers) {
+    var words = ((pack.safety || {}).crisis_words) || [], t = "";
+    for (var k in answers) if (typeof answers[k] === "string") t += " " + answers[k].toLowerCase();
+    return words.some(function (w) { return t.indexOf(w) >= 0; });
+  }
+
+  return { QUESTION_IDS: QUESTION_IDS, validate: validate, score: score, buildReport: buildReport, crisis: crisis,
+    rewritePrompt: rewritePrompt, objectiveClause: objectiveClause };
+})();
+if (typeof module !== "undefined") module.exports = ScanCore;
+</script>
+<script>
+(function () {
+  var P = window.PACK, S = P.scan, Q = S.questions, SITE = "https://bespoke-optimised-tech-ltd-og0ttd.mailerpage.io", OPENS = "18 January";
+  var app = document.getElementById("app"), KEY = "v2ohh_scan_v1";
+  var st = load() || { step: -1, answers: {} };
+  document.getElementById("safety").textContent = (P.safety && P.safety.line) || "";
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function bar(done, label) {
+    var cells = ""; for (var i = 0; i < 10; i++) cells += '<i class="' + (i < done ? "on" : "") + '"></i>';
+    return '<div class="status">' + esc(label) + '</div><div class="bar"><span>v1.0</span><div class="track">' + cells + '</div><span>v2.0</span></div>';
+  }
+  var MN = "January February March April May June July August September October November December".split(" ");
+  function longDate(iso) { var x = iso.split("-"); return (+x[2]) + " " + MN[+x[1] - 1] + " " + x[0]; }
+  function go(step) { st.step = step; save(); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+
+  function intro() {
+    var h = '<img class="cover" src="cover_3d_400.png" alt="Version 2.Ohh book cover">' + bar(0, "System scan ready") +
+      '<h1>The System Scan</h1>';
+    S.intro.forEach(function (p) { h += "<p>" + esc(p) + "</p>"; });
+    var any = Object.keys(st.answers).some(function (k) { return st.answers[k] !== "" && st.answers[k] != null; });
+    h += '<div class="row" style="clear:both"><button class="btn" id="start">' + (any ? "Carry on" : "Start the scan") + '</button>' +
+      (any ? '<button class="btn ghost" id="restart">Start again</button>' : "") + '</div>' +
+      '<div class="card" style="margin-top:26px"><h3>Prefer pen and paper?</h3><p class="muted">Print the ten questions, answer them on paper, ' +
+      'then type your answers in here when you\'re ready to get your report. In a rush? Do the two-list exercise from Chapter 1: on the left, three things you ' +
+      'were told or shown growing up about what you could and couldn\'t do; on the right, everything that went into your head yesterday. Then ask: ' +
+      '<em>would I choose this as training data, if I was building me from scratch?</em></p>' +
+      '<button class="btn ghost" id="printq">Print the questions</button></div>';
+    app.innerHTML = h;
+    document.getElementById("start").onclick = function () { go(any ? Math.max(0, Math.min(st.step < 0 ? 0 : st.step, 9)) : 0); };
+    if (any) document.getElementById("restart").onclick = function () { st = { step: 0, answers: {} }; save(); render(); };
+    document.getElementById("printq").onclick = printPaper;
+  }
+
+  function question(i) {
+    var q = Q[i], v = st.answers[q.id], h = bar(i, "Updating to 2.0… question " + (i + 1) + " of 10");
+    h += '<h2>' + esc(q.q) + '</h2>' + (q.help ? '<p class="help">' + esc(q.help) + '</p>' : "");
+    if (q.kind === "text") h += '<textarea id="t" maxlength="600" aria-label="Your answer">' + esc(v || "") + '</textarea>';
+    else if (q.kind === "choice") q.options.forEach(function (o, k) { h += '<button class="opt' + (v === o ? " sel" : "") + '" data-v="' + k + '">' + esc(o) + '</button>'; });
+    else if (q.kind === "scale") {
+      h += '<div class="scale">'; for (var n = 1; n <= 5; n++) h += '<button class="opt' + (v === n ? " sel" : "") + '" data-n="' + n + '">' + n + '</button>';
+      h += '</div><div class="ends"><span>1 = ' + esc((q.labels || {})["1"] || "") + '</span><span>5 = ' + esc((q.labels || {})["5"] || "") + '</span></div>';
+    } else if (q.kind === "percent") h += '<input id="n" type="number" inputmode="numeric" min="0" max="100" placeholder="0 to 100" value="' + (v == null ? "" : v) + '" aria-label="Out of 100">';
+    h += '<div class="row"><button class="btn ghost" id="back">Back</button><span class="sp"></span><button class="btn" id="next"></button></div>';
+    app.innerHTML = h;
+    var next = document.getElementById("next");
+    function setLabel() {
+      var cur = st.answers[q.id], empty = cur === "" || cur == null;
+      next.textContent = i === 9 ? (empty ? "Skip and see my report" : "See my report") : (empty ? "Skip" : "Next");
+    }
+    var t = document.getElementById("t"), n = document.getElementById("n");
+    if (t) { t.oninput = function () { st.answers[q.id] = t.value; save(); setLabel(); }; t.focus(); }
+    if (n) n.oninput = function () {
+      var x = n.value.trim(); if (x === "") { st.answers[q.id] = null; }
+      else { var k = Math.round(Number(x)); if (isNaN(k)) k = null; else k = Math.max(0, Math.min(100, k)); st.answers[q.id] = k; }
+      save(); setLabel();
+    };
+    Array.prototype.forEach.call(app.querySelectorAll(".opt"), function (b) {
+      b.onclick = function () {
+        var val = q.kind === "choice" ? q.options[+b.getAttribute("data-v")] : +b.getAttribute("data-n");
+        st.answers[q.id] = st.answers[q.id] === val ? (q.kind === "choice" ? "" : null) : val; save(); question(i);
+      };
+    });
+    document.getElementById("back").onclick = function () { go(i - 1); };
+    next.onclick = function () { if (n && st.answers[q.id] != null) n.value = st.answers[q.id]; go(i + 1); };
+    setLabel();
+  }
+
+  function reportText(r) {
+    var L = [r.title + " (" + longDate(r.date) + ")", r.score.title + ": " + r.score.total + " out of 100", ""];
+    r.sections.forEach(function (s) {
+      L.push(s.title.toUpperCase()); if (s.quote) L.push('You said: "' + s.quote + '"'); L.push(s.result);
+      (s.tips || []).forEach(function (t) { L.push("- " + t); });
+      if (s.key === "top_hallucination") (s.check || []).forEach(function (c, k) { L.push((k + 1) + ". " + c); });
+      L.push("Next: " + s.next, "");
+    });
+    L.push("Retake the scan on " + longDate(r.rescan_due) + ".", SITE + "/system-scan");
+    return L.join("\n");
+  }
+
+  function report() {
+    var r, a; try { var out = ScanCore.buildReport(P, st.answers, new Date()); r = out[0]; a = out[1]; } catch (e) { st.answers = {}; go(0); return; }
+    var h = bar(10, "Scan complete · Version 1.0") + '<h1>' + esc(r.title) + '</h1><p class="muted">' + esc(longDate(r.date)) + '</p>';
+    if (ScanCore.crisis(P, a)) h += '<div class="crisis">' + esc(P.safety.crisis) + '</div>';
+    h += '<div class="score"><div class="status" style="color:#bbb">' + esc(r.score.title) + '</div><div class="big">' + r.score.total + ' <small>/ 100</small></div><ul class="parts">';
+    ["target", "data_diet", "self_talk", "worry", "follow_through"].forEach(function (k) {
+      h += '<li><span>' + esc(r.score.labels[k] || k) + '</span><b>' + r.score.parts[k] + ' / 20</b></li>';
+    });
+    h += '</ul><p style="margin:8px 0 0;font-size:15px">' + esc(r.score.note) + '</p></div>';
+    r.sections.forEach(function (s) {
+      h += '<div class="card"><h3>' + esc(s.title) + '</h3><p class="muted">' + esc(s.intro) + '</p>';
+      if (s.key === "default_prompt" && s.quote) {
+        h += '<div class="rw"><span>V1.0</span><div class="quote" style="margin:0">' + esc(s.quote) + '</div><span>V2.0</span><div class="result">' + esc(s.result) + '</div></div>';
+      } else {
+        if (s.quote) h += '<div class="quote">' + esc(s.quote) + '</div>';
+        if (s.key === "data_diet" && s.scroll) h += '<p class="muted">Scrolling or news yesterday: ' + esc(s.scroll) + '</p>';
+        h += '<p class="result">' + esc(s.result) + '</p>';
+      }
+      (s.tips || []).forEach(function (t) { h += '<p class="muted">· ' + esc(t) + '</p>'; });
+      if (s.key === "top_hallucination" && s.check && s.check.length) {
+        h += '<p class="muted" style="margin:6px 0 0">The five-question reality check:</p><ol class="check">';
+        s.check.forEach(function (c) { h += '<li>' + esc(c) + '</li>'; }); h += '</ol>';
+      }
+      h += '<div class="next"><b>Next:</b> ' + esc(s.next) + '</div></div>';
+    });
+    h += '<p class="muted">Retake the scan in 90 days, on ' + esc(longDate(r.rescan_due)) + ', and watch the score climb.</p>' +
+      '<div class="row noprint"><button class="btn" id="print">Save or print my report</button><button class="btn ghost" id="copy">Copy as text</button>' +
+      '<button class="btn ghost" id="edit">Change my answers</button></div>' +
+      '<div class="cta"><h3 style="color:#F6F3EC">The app opens on ' + OPENS + '</h3><p>Your report is the starting point. The Version 2.Ohh app keeps it, runs your morning boot-up and ' +
+      'your one-minute evening update, and rescans you in 90 days. Join the list and we\'ll tell you the day it opens, with Chapter 1 free.</p>' +
+      '<a class="btn" href="' + SITE + '" target="_top">Join the list</a></div>';
+    app.innerHTML = h;
+    document.getElementById("print").onclick = function () { document.body.classList.remove("print-paper"); window.print(); };
+    document.getElementById("edit").onclick = function () { go(0); };
+    document.getElementById("copy").onclick = function () {
+      var txt = reportText(r), b = this;
+      function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy as text"; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+      function fallback() { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); }
+    };
+  }
+
+  function printPaper() {
+    var h = '<div class="wm">Version <b>2.Ohh</b></div><h1>The System Scan: pen-and-paper version</h1>';
+    S.intro.forEach(function (p) { h += "<p>" + esc(p) + "</p>"; });
+    Q.forEach(function (q, i) {
+      h += '<div class="card"><h3>' + (i + 1) + '. ' + esc(q.q) + '</h3>' + (q.help ? '<p class="muted">' + esc(q.help) + '</p>' : "");
+      if (q.options) h += '<p class="muted">' + q.options.map(function (o) { return "☐ " + esc(o); }).join("<br>") + '</p>';
+      else if (q.kind === "scale") h += '<p class="muted">1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp; (1 = ' + esc(q.labels["1"]) + ', 5 = ' + esc(q.labels["5"]) + ')</p>';
+      else if (q.kind === "percent") h += '<p class="muted">______ out of 100</p>';
+      else h += '<div style="height:90px"></div>';
+      h += '</div>';
+    });
+    h += '<p>Then type your answers in at ' + esc(SITE) + '/system-scan to get your Version 1.0 Report and Model Score.</p>';
+    document.getElementById("paper").innerHTML = h;
+    document.body.classList.add("print-paper"); window.print();
+    setTimeout(function () { document.body.classList.remove("print-paper"); }, 1000);
+  }
+
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) { var fs = document.createElement("p"); fs.className = "noprint muted"; fs.style.margin = "4px 0 0";
+    fs.innerHTML = '<a href="' + location.href.split("#")[0] + '" target="_blank" rel="noopener">Open the scan full screen</a>';
+    document.querySelector(".wm").after(fs); }
+  function render() { if (st.step < 0) intro(); else if (st.step >= 10) report(); else question(st.step); }
+  render();
+})();
+</script>
+</body>
+</html>
