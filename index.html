@@ -54,6 +54,10 @@ ol.check{margin:8px 0 0 0;padding-left:22px}
 footer{margin-top:30px;font-size:13px;color:#666}
 footer a,a{color:var(--ink)}
 .hide{display:none!important}
+.fl{display:block;font:600 14px Inter,Arial,sans-serif;margin:10px 0 4px}
+input.in{width:100%;font:400 17px Inter,Arial,sans-serif;padding:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0 10px;font-size:16px;cursor:pointer}.ck input{width:20px;height:20px;margin-top:3px;flex:none}
+.err{color:#b3261e;font-weight:600;margin:6px 0 0}
 @media (max-width:520px){h1{font-size:28px}.cover{width:110px}.score .big{font-size:48px}}
 @media print{
   body{background:#fff;font-size:12pt}.noprint,.row,.cta,footer .noprint{display:none!important}
@@ -69,7 +73,7 @@ footer a,a{color:var(--ink)}
   <div class="paper" id="paper"></div>
   <footer>
     <p id="safety"></p>
-    <p>Your answers stay on this device. Nothing you type is sent to us or stored anywhere else.
+    <p>Your answers stay on this device. Only your email, first name and Model Score are sent to us (via MailerLite).
     <span class="noprint">· <a href="https://bespoke-optimised-tech-ltd-og0ttd.mailerpage.io" target="_top">Version 2.Ohh home</a> · <a href="https://bespoke-optimised-tech-ltd-og0ttd.mailerpage.io/privacy" target="_top">Privacy</a></span></p>
     <p>© 2026 Bespoke Optimised Tech Ltd</p>
   </footer>
@@ -268,6 +272,7 @@ if (typeof module !== "undefined") module.exports = ScanCore;
 (function () {
   var P = window.PACK, S = P.scan, Q = S.questions, SITE = "https://bespoke-optimised-tech-ltd-og0ttd.mailerpage.io", OPENS = "18 January";
   var app = document.getElementById("app"), KEY = "v2ohh_scan_v1";
+  var ML_URL = "https://connect.mailerlite.com/public/2892696/pages/208228220498085359/subscribe?signature=476a6fa178319daf38be8cea6c6170483e2f2c5516b08964cb50b3f54212f016", ML_GROUP = "208564397870679462";
   var st = load() || { step: -1, answers: {} };
   document.getElementById("safety").textContent = (P.safety && P.safety.line) || "";
 
@@ -287,17 +292,67 @@ if (typeof module !== "undefined") module.exports = ScanCore;
       '<h1>The System Scan</h1>';
     S.intro.forEach(function (p) { h += "<p>" + esc(p) + "</p>"; });
     var any = Object.keys(st.answers).some(function (k) { return st.answers[k] !== "" && st.answers[k] != null; });
-    h += '<div class="row" style="clear:both"><button class="btn" id="start">' + (any ? "Carry on" : "Start the scan") + '</button>' +
-      (any ? '<button class="btn ghost" id="restart">Start again</button>' : "") + '</div>' +
+    if (!st.email) h += gateForm();
+    else h += '<div class="row" style="clear:both"><button class="btn" id="start">' + (any ? "Carry on" : "Start the scan") + '</button>' +
+      (any ? '<button class="btn ghost" id="restart">Start again</button>' : "") + '</div>';
+    h +=
       '<div class="card" style="margin-top:26px"><h3>Prefer pen and paper?</h3><p class="muted">Print the ten questions, answer them on paper, ' +
       'then type your answers in here when you\'re ready to get your report. In a rush? Do the two-list exercise from Chapter 1: on the left, three things you ' +
       'were told or shown growing up about what you could and couldn\'t do; on the right, everything that went into your head yesterday. Then ask: ' +
       '<em>would I choose this as training data, if I was building me from scratch?</em></p>' +
       '<button class="btn ghost" id="printq">Print the questions</button></div>';
     app.innerHTML = h;
-    document.getElementById("start").onclick = function () { go(any ? Math.max(0, Math.min(st.step < 0 ? 0 : st.step, 9)) : 0); };
-    if (any) document.getElementById("restart").onclick = function () { st = { step: 0, answers: {} }; save(); render(); };
+    var resume = function () { go(any ? Math.max(0, Math.min(st.step < 0 ? 0 : st.step, 9)) : 0); };
+    if (!st.email) gateWire(resume);
+    else {
+      document.getElementById("start").onclick = resume;
+      if (any) document.getElementById("restart").onclick = function () { st = { step: 0, answers: {}, email: st.email, sent: st.sent }; save(); render(); };
+    }
     document.getElementById("printq").onclick = printPaper;
+  }
+
+  // Email gate: no email, no scan. Goes to MailerLite (same account + double opt-in as the Chapter 1 form), group "System Scan".
+  function toML(body, cb) {
+    body.groups = [ML_GROUP]; body.use_site_groups = "0";
+    var x = new XMLHttpRequest(); x.open("POST", ML_URL, true); x.setRequestHeader("Content-Type", "application/json");
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return; var r = {}; try { r = JSON.parse(x.responseText); } catch (e) {}
+      cb(x.status === 200 && r.success !== false, r.message);
+    };
+    x.send(JSON.stringify(body));
+  }
+  function gateForm() {
+    return '<div class="card" id="gate" style="clear:both;margin-top:18px"><h3>First, your email</h3>' +
+      '<p class="muted">Pop your email in to start the scan. Your answers stay on this device. We keep your email, your first name if you give it, and your Model Score when you finish.</p>' +
+      '<label class="fl" for="g_name">First name <span class="muted">(optional)</span></label><input class="in" id="g_name" type="text" autocomplete="given-name" maxlength="60">' +
+      '<label class="fl" for="g_email">Email</label><input class="in" id="g_email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>' +
+      '<label class="ck"><input type="checkbox" id="g_ok"> <span><b>Yes, email me</b><br><span class="muted">A few emails about Version 2.Ohh, and a note when the app opens on ' + OPENS + '.</span></span></label>' +
+      '<p class="muted">We\'ll send you a link to confirm your address. By signing up you agree we can hold your name, email and score for this, as set out in our ' +
+      '<a href="' + SITE + '/privacy" target="_blank" rel="noopener">privacy policy</a>. We never sell or share your details. Unsubscribe any time.</p>' +
+      '<p class="err hide" id="g_err" role="alert"></p>' +
+      '<div class="row" style="margin-top:6px"><button class="btn" id="start">Start the scan</button></div></div>';
+  }
+  function gateWire(resume) {
+    var em = document.getElementById("g_email"), nm = document.getElementById("g_name"), ok = document.getElementById("g_ok"),
+      err = document.getElementById("g_err"), btn = document.getElementById("start");
+    function fail(m) { err.textContent = m; err.classList.remove("hide"); btn.disabled = false; btn.textContent = "Start the scan"; }
+    function submit() {
+      var e = em.value.trim();
+      if (!/^([a-zA-Z0-9_.+-])+@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]){2,40}$/.test(e)) { fail("Please type your email address to start the scan."); em.focus(); return; }
+      err.classList.add("hide"); btn.disabled = true; btn.textContent = "One moment…";
+      var f = { email: e }, nmv = nm.value.trim(); if (nmv) f.name = nmv;
+      var body = { fields: f }; if (ok.checked) body.gdpr = ["Yes, email me"];
+      toML(body, function (good, msg) {
+        if (!good) { fail(msg && /email/i.test(msg) ? msg : "Something went wrong, please try again."); return; }
+        st.email = e; save(); resume();
+      });
+    }
+    btn.onclick = submit;
+    em.onkeydown = nm.onkeydown = function (ev) { if (ev.key === "Enter") submit(); };
+  }
+  function sendScore(total) {
+    if (!st.email || st.sent === total) return;
+    toML({ fields: { email: st.email, scan_score: String(total) } }, function (good) { if (good) { st.sent = total; save(); } });
   }
 
   function question(i) {
@@ -348,6 +403,7 @@ if (typeof module !== "undefined") module.exports = ScanCore;
 
   function report() {
     var r, a; try { var out = ScanCore.buildReport(P, st.answers, new Date()); r = out[0]; a = out[1]; } catch (e) { st.answers = {}; go(0); return; }
+    sendScore(r.score.total);
     var h = bar(10, "Scan complete · Version 1.0") + '<h1>' + esc(r.title) + '</h1><p class="muted">' + esc(longDate(r.date)) + '</p>';
     if (ScanCore.crisis(P, a)) h += '<div class="crisis">' + esc(P.safety.crisis) + '</div>';
     h += '<div class="score"><div class="status" style="color:#bbb">' + esc(r.score.title) + '</div><div class="big">' + r.score.total + ' <small>/ 100</small></div><ul class="parts">';
@@ -409,7 +465,7 @@ if (typeof module !== "undefined") module.exports = ScanCore;
   if (framed) { var fs = document.createElement("p"); fs.className = "noprint muted"; fs.style.margin = "4px 0 0";
     fs.innerHTML = '<a href="' + location.href.split("#")[0] + '" target="_blank" rel="noopener">Open the scan full screen</a>';
     document.querySelector(".wm").after(fs); }
-  function render() { if (st.step < 0) intro(); else if (st.step >= 10) report(); else question(st.step); }
+  function render() { if (st.step < 0 || !st.email) intro(); else if (st.step >= 10) report(); else question(st.step); }
   render();
 })();
 </script>
